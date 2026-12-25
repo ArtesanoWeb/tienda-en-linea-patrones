@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Estados del pedido (State)",
+    "locale": "es",
+    "output": "estados-pedido.html",
+    "quality_profile": "showcase"
+  },
+  "mainPath": [
+    "pending",
+    "paid",
+    "shipped"
+  ],
+  "states": [
+    {
+      "id": "pending",
+      "type": "start",
+      "label": "PendingState",
+      "sublabel": "pedido creado",
+      "tag": "inicial"
+    },
+    {
+      "id": "paid",
+      "type": "active",
+      "label": "PaidState",
+      "sublabel": "cobro aprobado",
+      "tag": "pagado"
+    },
+    {
+      "id": "shipped",
+      "type": "success",
+      "label": "ShippedState",
+      "sublabel": "pedido despachado",
+      "tag": "final"
+    },
+    {
+      "id": "cancelled",
+      "type": "failure",
+      "label": "CancelledState",
+      "sublabel": "stock liberado",
+      "tag": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "pending-paid",
+      "from": "pending",
+      "to": "paid",
+      "label": "pay()"
+    },
+    {
+      "id": "paid-shipped",
+      "from": "paid",
+      "to": "shipped",
+      "label": "ship()"
+    },
+    {
+      "id": "pending-cancelled",
+      "from": "pending",
+      "to": "cancelled",
+      "label": "cancel()"
+    },
+    {
+      "id": "paid-cancelled",
+      "from": "paid",
+      "to": "cancelled",
+      "label": "cancel()",
+      "variant": "security"
+    }
+  ]
+}

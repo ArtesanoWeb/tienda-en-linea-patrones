@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "diagram_type": "class",
+  "meta": {
+    "title": "Facade: una sola entrada para el caso de uso del pedido",
+    "locale": "es",
+    "output": "patron-facade.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "grid"
+  },
+  "types": [
+    {
+      "id": "ctrl",
+      "label": "OrderController",
+      "kind": "class",
+      "sublabel": "Rutas Express (cliente)",
+      "row": 0,
+      "col": 1,
+      "methods": [
+        {
+          "name": "post",
+          "returns": "Response",
+          "visibility": "public",
+          "parameters": "req: Request"
+        }
+      ]
+    },
+    {
+      "id": "builder",
+      "label": "OrderBuilder",
+      "kind": "class",
+      "sublabel": "Subsistema: armado",
+      "row": 1,
+      "col": 0,
+      "methods": [
+        {
+          "name": "build",
+          "returns": "Order",
+          "visibility": "public"
+        }
+      ]
+    },
+    {
+      "id": "facade",
+      "label": "OrderFacade",
+      "kind": "class",
+      "sublabel": "Facade",
+      "row": 1,
+      "col": 1,
+      "methods": [
+        {
+          "name": "placeOrder",
+          "returns": "Order",
+          "visibility": "public",
+          "parameters": "cart: Cart"
+        },
+        {
+          "name": "shipOrder",
+          "returns": "Order",
+          "visibility": "public",
+          "parameters": "id: string"
+        },
+        {
+          "name": "cancelOrder",
+          "returns": "Order",
+          "visibility": "public",
+          "parameters": "id: string"
+        }
+      ]
+    },
+    {
+      "id": "pub",
+      "label": "OrderEventPublisher",
+      "kind": "class",
+      "sublabel": "Subsistema: eventos",
+      "row": 1,
+      "col": 2,
+      "methods": [
+        {
+          "name": "publish",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "e: OrderEvent"
+        }
+      ]
+    },
+    {
+      "id": "inv",
+      "label": "Inventory",
+      "kind": "class",
+      "sublabel": "Subsistema: stock",
+      "row": 2,
+      "col": 0,
+      "methods": [
+        {
+          "name": "reserve",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "items: OrderItem[]"
+        },
+        {
+          "name": "release",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "items: OrderItem[]"
+        }
+      ]
+    },
+    {
+      "id": "repo",
+      "label": "OrderRepository",
+      "kind": "interface",
+      "sublabel": "Subsistema: persistencia",
+      "row": 2,
+      "col": 1,
+      "methods": [
+        {
+          "name": "save",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "order: Order",
+          "abstract": true
+        },
+        {
+          "name": "findById",
+          "returns": "Order",
+          "visibility": "public",
+          "parameters": "id: string",
+          "abstract": true
+        }
+      ]
+    },
+    {
+      "id": "gw",
+      "label": "PaymentGateway",
+      "kind": "interface",
+      "sublabel": "Subsistema: cobro",
+      "row": 2,
+      "col": 2,
+      "methods": [
+        {
+          "name": "charge",
+          "returns": "PaymentResult",
+          "visibility": "public",
+          "parameters": "amount: number",
+          "abstract": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "c_f",
+      "from": "ctrl",
+      "to": "facade",
+      "kind": "association",
+      "label": "delega"
+    },
+    {
+      "id": "f_b",
+      "from": "facade",
+      "to": "builder",
+      "kind": "dependency",
+      "label": "arma"
+    },
+    {
+      "id": "f_p",
+      "from": "facade",
+      "to": "pub",
+      "kind": "association",
+      "label": "publica"
+    },
+    {
+      "id": "f_i",
+      "from": "facade",
+      "to": "inv",
+      "kind": "association",
+      "label": "reserva"
+    },
+    {
+      "id": "f_r",
+      "from": "facade",
+      "to": "repo",
+      "kind": "association",
+      "label": "guarda"
+    },
+    {
+      "id": "f_g",
+      "from": "facade",
+      "to": "gw",
+      "kind": "association",
+      "label": "cobra"
+    }
+  ]
+}

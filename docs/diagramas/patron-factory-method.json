@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "diagram_type": "class",
+  "meta": {
+    "title": "Factory Method: canal de notificación",
+    "locale": "es",
+    "output": "patron-factory-method.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "grid"
+  },
+  "types": [
+    {
+      "id": "obs",
+      "label": "NotificationObserver",
+      "kind": "class",
+      "sublabel": "Cliente del creador",
+      "row": 0,
+      "col": 0.5,
+      "attributes": [
+        {
+          "name": "factory",
+          "type": "NotifierFactory",
+          "visibility": "private"
+        }
+      ],
+      "methods": [
+        {
+          "name": "update",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "e: OrderEvent"
+        }
+      ]
+    },
+    {
+      "id": "factory",
+      "label": "NotifierFactory",
+      "kind": "abstract",
+      "sublabel": "Creador",
+      "row": 1,
+      "col": 0.5,
+      "methods": [
+        {
+          "name": "createNotifier",
+          "returns": "Notifier",
+          "visibility": "protected",
+          "abstract": true
+        },
+        {
+          "name": "notify",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "e: OrderEvent"
+        }
+      ]
+    },
+    {
+      "id": "notifier",
+      "label": "Notifier",
+      "kind": "interface",
+      "sublabel": "Producto",
+      "row": 1,
+      "col": 2.5,
+      "methods": [
+        {
+          "name": "send",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "message: string",
+          "abstract": true
+        }
+      ]
+    },
+    {
+      "id": "ef",
+      "label": "EmailNotifierFactory",
+      "kind": "class",
+      "sublabel": "Creador concreto",
+      "row": 2,
+      "col": 1,
+      "methods": [
+        {
+          "name": "createNotifier",
+          "returns": "Notifier",
+          "visibility": "protected"
+        }
+      ]
+    },
+    {
+      "id": "sf",
+      "label": "SmsNotifierFactory",
+      "kind": "class",
+      "sublabel": "Creador concreto",
+      "row": 2,
+      "col": 0,
+      "methods": [
+        {
+          "name": "createNotifier",
+          "returns": "Notifier",
+          "visibility": "protected"
+        }
+      ]
+    },
+    {
+      "id": "sn",
+      "label": "SmsNotifier",
+      "kind": "class",
+      "sublabel": "Producto concreto",
+      "row": 2,
+      "col": 3,
+      "methods": [
+        {
+          "name": "send",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "message: string"
+        }
+      ]
+    },
+    {
+      "id": "en",
+      "label": "EmailNotifier",
+      "kind": "class",
+      "sublabel": "Producto concreto",
+      "row": 2,
+      "col": 2,
+      "methods": [
+        {
+          "name": "send",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "message: string"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "o_f",
+      "from": "obs",
+      "to": "factory",
+      "kind": "association",
+      "label": "usa"
+    },
+    {
+      "id": "f_n",
+      "from": "factory",
+      "to": "notifier",
+      "kind": "dependency",
+      "label": "usa"
+    },
+    {
+      "id": "ef_f",
+      "from": "ef",
+      "to": "factory",
+      "kind": "inheritance"
+    },
+    {
+      "id": "sf_f",
+      "from": "sf",
+      "to": "factory",
+      "kind": "inheritance"
+    },
+    {
+      "id": "sn_n",
+      "from": "sn",
+      "to": "notifier",
+      "kind": "realization"
+    },
+    {
+      "id": "en_n",
+      "from": "en",
+      "to": "notifier",
+      "kind": "realization"
+    },
+    {
+      "id": "sf_sn",
+      "from": "sf",
+      "to": "sn",
+      "kind": "dependency",
+      "label": "crea",
+      "fromSide": "bottom",
+      "toSide": "bottom"
+    },
+    {
+      "id": "ef_en",
+      "from": "ef",
+      "to": "en",
+      "kind": "dependency",
+      "label": "crea"
+    }
+  ]
+}

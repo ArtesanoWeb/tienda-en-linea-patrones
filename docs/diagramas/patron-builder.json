@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "diagram_type": "class",
+  "meta": {
+    "title": "Builder: armado paso a paso del pedido",
+    "locale": "es",
+    "output": "patron-builder.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "grid"
+  },
+  "types": [
+    {
+      "id": "facade",
+      "label": "OrderFacade",
+      "kind": "class",
+      "sublabel": "Cliente del builder",
+      "row": 0,
+      "col": 0,
+      "methods": [
+        {
+          "name": "placeOrder",
+          "returns": "Order",
+          "visibility": "public",
+          "parameters": "cart: Cart"
+        }
+      ]
+    },
+    {
+      "id": "builder",
+      "label": "OrderBuilder",
+      "kind": "class",
+      "sublabel": "Builder",
+      "row": 0,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "customerId",
+          "type": "string",
+          "visibility": "private"
+        },
+        {
+          "name": "items",
+          "type": "OrderItem[]",
+          "visibility": "private"
+        },
+        {
+          "name": "address",
+          "type": "Address",
+          "visibility": "private"
+        }
+      ],
+      "methods": [
+        {
+          "name": "forCustomer",
+          "returns": "OrderBuilder",
+          "visibility": "public",
+          "parameters": "id: string"
+        },
+        {
+          "name": "addItem",
+          "returns": "OrderBuilder",
+          "visibility": "public",
+          "parameters": "item: OrderItem"
+        },
+        {
+          "name": "shipTo",
+          "returns": "OrderBuilder",
+          "visibility": "public",
+          "parameters": "address: Address"
+        },
+        {
+          "name": "build",
+          "returns": "Order",
+          "visibility": "public"
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "label": "Order",
+      "kind": "class",
+      "sublabel": "Producto",
+      "row": 1,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "customerId",
+          "type": "string",
+          "visibility": "public"
+        },
+        {
+          "name": "items",
+          "type": "OrderItem[]",
+          "visibility": "public"
+        },
+        {
+          "name": "address",
+          "type": "Address",
+          "visibility": "public"
+        },
+        {
+          "name": "state",
+          "type": "OrderState",
+          "visibility": "private"
+        }
+      ],
+      "methods": [
+        {
+          "name": "total",
+          "returns": "number",
+          "visibility": "public"
+        }
+      ]
+    },
+    {
+      "id": "item",
+      "label": "OrderItem",
+      "kind": "record",
+      "sublabel": "Línea del pedido",
+      "row": 1,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "productId",
+          "type": "string",
+          "visibility": "public"
+        },
+        {
+          "name": "quantity",
+          "type": "number",
+          "visibility": "public"
+        },
+        {
+          "name": "unitPrice",
+          "type": "number",
+          "visibility": "public"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "f_b",
+      "from": "facade",
+      "to": "builder",
+      "kind": "dependency",
+      "label": "usa"
+    },
+    {
+      "id": "b_o",
+      "from": "builder",
+      "to": "order",
+      "kind": "dependency",
+      "label": "build() crea"
+    },
+    {
+      "id": "o_i",
+      "from": "order",
+      "to": "item",
+      "kind": "composition",
+      "label": "1..*"
+    }
+  ]
+}

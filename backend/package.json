@@ -1,0 +1,22 @@
+{
+  "name": "tienda-pedidos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Proyecto final MIS 705: tienda en línea con Builder, Factory Method, Facade, Adapter, Observer y State",
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/web/server.ts",
+    "demo": "tsx src/demo.ts",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}

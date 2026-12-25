@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "diagram_type": "class",
+  "meta": {
+    "title": "State: el pedido cambia de comportamiento según su estado",
+    "locale": "es",
+    "output": "patron-state.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "grid"
+  },
+  "types": [
+    {
+      "id": "order",
+      "label": "Order",
+      "kind": "class",
+      "sublabel": "Contexto",
+      "row": 0,
+      "col": 1.5,
+      "attributes": [
+        {
+          "name": "state",
+          "type": "OrderState",
+          "visibility": "private"
+        }
+      ],
+      "methods": [
+        {
+          "name": "pay",
+          "returns": "void",
+          "visibility": "public"
+        },
+        {
+          "name": "ship",
+          "returns": "void",
+          "visibility": "public"
+        },
+        {
+          "name": "cancel",
+          "returns": "void",
+          "visibility": "public"
+        },
+        {
+          "name": "setState",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "s: OrderState"
+        }
+      ]
+    },
+    {
+      "id": "st",
+      "label": "OrderState",
+      "kind": "interface",
+      "sublabel": "Estado",
+      "row": 1,
+      "col": 1.5,
+      "methods": [
+        {
+          "name": "pay",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "o: Order",
+          "abstract": true
+        },
+        {
+          "name": "ship",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "o: Order",
+          "abstract": true
+        },
+        {
+          "name": "cancel",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "o: Order",
+          "abstract": true
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "label": "BaseState",
+      "kind": "abstract",
+      "sublabel": "Rechaza por defecto (DRY)",
+      "row": 2,
+      "col": 1.5,
+      "methods": [
+        {
+          "name": "pay",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "o: Order"
+        },
+        {
+          "name": "ship",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "o: Order"
+        },
+        {
+          "name": "cancel",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "o: Order"
+        }
+      ]
+    },
+    {
+      "id": "pend",
+      "label": "PendingState",
+      "kind": "class",
+      "sublabel": "Estado concreto",
+      "row": 3,
+      "col": 0,
+      "methods": [
+        {
+          "name": "pay",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "o: Order"
+        },
+        {
+          "name": "cancel",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "o: Order"
+        }
+      ]
+    },
+    {
+      "id": "paid",
+      "label": "PaidState",
+      "kind": "class",
+      "sublabel": "Estado concreto",
+      "row": 3,
+      "col": 1,
+      "methods": [
+        {
+          "name": "ship",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "o: Order"
+        },
+        {
+          "name": "cancel",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "o: Order"
+        }
+      ]
+    },
+    {
+      "id": "ship",
+      "label": "ShippedState",
+      "kind": "class",
+      "sublabel": "Estado final: hereda el rechazo",
+      "row": 3,
+      "col": 2
+    },
+    {
+      "id": "canc",
+      "label": "CancelledState",
+      "kind": "class",
+      "sublabel": "Estado final: hereda el rechazo",
+      "row": 3,
+      "col": 3
+    }
+  ],
+  "relationships": [
+    {
+      "id": "o_s",
+      "from": "order",
+      "to": "st",
+      "kind": "composition",
+      "label": "delega"
+    },
+    {
+      "id": "b_s",
+      "from": "base",
+      "to": "st",
+      "kind": "realization"
+    },
+    {
+      "id": "pend_b",
+      "from": "pend",
+      "to": "base",
+      "kind": "inheritance"
+    },
+    {
+      "id": "paid_b",
+      "from": "paid",
+      "to": "base",
+      "kind": "inheritance"
+    },
+    {
+      "id": "ship_b",
+      "from": "ship",
+      "to": "base",
+      "kind": "inheritance"
+    },
+    {
+      "id": "canc_b",
+      "from": "canc",
+      "to": "base",
+      "kind": "inheritance"
+    }
+  ]
+}

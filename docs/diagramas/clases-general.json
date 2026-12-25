@@ -1,0 +1,529 @@
+{
+  "schema_version": 1,
+  "diagram_type": "class",
+  "meta": {
+    "title": "Tienda en línea: clases y patrones del backend",
+    "locale": "es",
+    "output": "clases-general.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "grid"
+  },
+  "types": [
+    {
+      "id": "product",
+      "label": "Product",
+      "kind": "class",
+      "sublabel": "Producto del catálogo",
+      "row": 0,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "string",
+          "visibility": "public"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "visibility": "public"
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "visibility": "public"
+        }
+      ]
+    },
+    {
+      "id": "inventory",
+      "label": "Inventory",
+      "kind": "class",
+      "sublabel": "Controla el stock",
+      "row": 0,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "stock",
+          "type": "Map",
+          "visibility": "private"
+        }
+      ],
+      "methods": [
+        {
+          "name": "register",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "p: Product, stock: number"
+        },
+        {
+          "name": "restock",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "id: string, quantity: number"
+        },
+        {
+          "name": "reserve",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "items: OrderItem[]"
+        },
+        {
+          "name": "release",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "items: OrderItem[]"
+        }
+      ]
+    },
+    {
+      "id": "repo",
+      "label": "OrderRepository",
+      "kind": "interface",
+      "sublabel": "Persistencia de pedidos",
+      "row": 0,
+      "col": 2,
+      "methods": [
+        {
+          "name": "save",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "order: Order",
+          "abstract": true
+        },
+        {
+          "name": "findById",
+          "returns": "Order",
+          "visibility": "public",
+          "parameters": "id: string",
+          "abstract": true
+        }
+      ]
+    },
+    {
+      "id": "builder",
+      "label": "OrderBuilder",
+      "kind": "class",
+      "sublabel": "Builder",
+      "row": 1,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "items",
+          "type": "OrderItem[]",
+          "visibility": "private"
+        }
+      ],
+      "methods": [
+        {
+          "name": "forCustomer",
+          "returns": "this",
+          "visibility": "public",
+          "parameters": "id: string"
+        },
+        {
+          "name": "addItem",
+          "returns": "this",
+          "visibility": "public",
+          "parameters": "item: OrderItem"
+        },
+        {
+          "name": "build",
+          "returns": "Order",
+          "visibility": "public"
+        }
+      ]
+    },
+    {
+      "id": "facade",
+      "label": "OrderFacade",
+      "kind": "class",
+      "sublabel": "Facade",
+      "row": 1,
+      "col": 1,
+      "methods": [
+        {
+          "name": "placeOrder",
+          "returns": "Order",
+          "visibility": "public",
+          "parameters": "cart: Cart"
+        },
+        {
+          "name": "shipOrder",
+          "returns": "Order",
+          "visibility": "public",
+          "parameters": "id: string"
+        },
+        {
+          "name": "cancelOrder",
+          "returns": "Order",
+          "visibility": "public",
+          "parameters": "id: string"
+        }
+      ]
+    },
+    {
+      "id": "gateway",
+      "label": "PaymentGateway",
+      "kind": "interface",
+      "sublabel": "Contrato de cobro",
+      "row": 1,
+      "col": 2,
+      "methods": [
+        {
+          "name": "charge",
+          "returns": "PaymentResult",
+          "visibility": "public",
+          "parameters": "amount: number",
+          "abstract": true
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "label": "Order",
+      "kind": "class",
+      "sublabel": "Contexto del State",
+      "row": 2,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "items",
+          "type": "OrderItem[]",
+          "visibility": "public"
+        },
+        {
+          "name": "state",
+          "type": "OrderState",
+          "visibility": "private"
+        }
+      ],
+      "methods": [
+        {
+          "name": "pay",
+          "returns": "void",
+          "visibility": "public"
+        },
+        {
+          "name": "ship",
+          "returns": "void",
+          "visibility": "public"
+        },
+        {
+          "name": "cancel",
+          "returns": "void",
+          "visibility": "public"
+        },
+        {
+          "name": "total",
+          "returns": "number",
+          "visibility": "public"
+        }
+      ]
+    },
+    {
+      "id": "publisher",
+      "label": "OrderEventPublisher",
+      "kind": "class",
+      "sublabel": "Sujeto del Observer",
+      "row": 2,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "observers",
+          "type": "OrderObserver[]",
+          "visibility": "private"
+        }
+      ],
+      "methods": [
+        {
+          "name": "subscribe",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "o: OrderObserver"
+        },
+        {
+          "name": "publish",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "e: OrderEvent"
+        }
+      ]
+    },
+    {
+      "id": "adapter",
+      "label": "PaymentAdapter",
+      "kind": "class",
+      "sublabel": "Adapter",
+      "row": 2,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "api",
+          "type": "ExternalPaymentApi",
+          "visibility": "private"
+        }
+      ],
+      "methods": [
+        {
+          "name": "charge",
+          "returns": "PaymentResult",
+          "visibility": "public",
+          "parameters": "amount: number"
+        }
+      ]
+    },
+    {
+      "id": "state",
+      "label": "OrderState",
+      "kind": "interface",
+      "sublabel": "State",
+      "row": 3,
+      "col": 0,
+      "methods": [
+        {
+          "name": "pay",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "order: Order",
+          "abstract": true
+        },
+        {
+          "name": "ship",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "order: Order",
+          "abstract": true
+        },
+        {
+          "name": "cancel",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "order: Order",
+          "abstract": true
+        }
+      ]
+    },
+    {
+      "id": "observer",
+      "label": "OrderObserver",
+      "kind": "interface",
+      "sublabel": "Observer",
+      "row": 3,
+      "col": 1,
+      "methods": [
+        {
+          "name": "update",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "e: OrderEvent",
+          "abstract": true
+        }
+      ]
+    },
+    {
+      "id": "external",
+      "label": "ExternalPaymentApi",
+      "kind": "class",
+      "sublabel": "Servicio externo simulado",
+      "row": 3,
+      "col": 2,
+      "methods": [
+        {
+          "name": "makePayment",
+          "returns": "ApiResponse",
+          "visibility": "public",
+          "parameters": "cents: number"
+        }
+      ]
+    },
+    {
+      "id": "notif",
+      "label": "NotificationObserver",
+      "kind": "class",
+      "sublabel": "Avisa al cliente",
+      "row": 4,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "factory",
+          "type": "NotifierFactory",
+          "visibility": "private"
+        }
+      ],
+      "methods": [
+        {
+          "name": "update",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "e: OrderEvent"
+        }
+      ]
+    },
+    {
+      "id": "report",
+      "label": "SalesReport",
+      "kind": "class",
+      "sublabel": "Acumula las ventas",
+      "row": 4,
+      "col": 2,
+      "methods": [
+        {
+          "name": "update",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "e: OrderEvent"
+        },
+        {
+          "name": "summary",
+          "returns": "SalesSummary",
+          "visibility": "public"
+        }
+      ]
+    },
+    {
+      "id": "factory",
+      "label": "NotifierFactory",
+      "kind": "abstract",
+      "sublabel": "Factory Method",
+      "row": 5,
+      "col": 1,
+      "methods": [
+        {
+          "name": "createNotifier",
+          "returns": "Notifier",
+          "visibility": "protected",
+          "abstract": true
+        },
+        {
+          "name": "notify",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "e: OrderEvent"
+        }
+      ]
+    },
+    {
+      "id": "notifier",
+      "label": "Notifier",
+      "kind": "interface",
+      "sublabel": "Canal de notificación",
+      "row": 5,
+      "col": 2,
+      "methods": [
+        {
+          "name": "send",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "message: string",
+          "abstract": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "facade_inventory",
+      "from": "facade",
+      "to": "inventory",
+      "kind": "association",
+      "label": "reserva"
+    },
+    {
+      "id": "facade_repo",
+      "from": "facade",
+      "to": "repo",
+      "kind": "association",
+      "label": "guarda"
+    },
+    {
+      "id": "facade_builder",
+      "from": "facade",
+      "to": "builder",
+      "kind": "dependency",
+      "label": "usa"
+    },
+    {
+      "id": "facade_gateway",
+      "from": "facade",
+      "to": "gateway",
+      "kind": "association",
+      "label": "cobra"
+    },
+    {
+      "id": "facade_publisher",
+      "from": "facade",
+      "to": "publisher",
+      "kind": "association",
+      "label": "publica"
+    },
+    {
+      "id": "builder_order",
+      "from": "builder",
+      "to": "order",
+      "kind": "dependency",
+      "label": "crea"
+    },
+    {
+      "id": "inventory_product",
+      "from": "inventory",
+      "to": "product",
+      "kind": "association",
+      "label": "stock de"
+    },
+    {
+      "id": "order_state",
+      "from": "order",
+      "to": "state",
+      "kind": "composition",
+      "label": "delega"
+    },
+    {
+      "id": "adapter_gateway",
+      "from": "adapter",
+      "to": "gateway",
+      "kind": "realization"
+    },
+    {
+      "id": "adapter_external",
+      "from": "adapter",
+      "to": "external",
+      "kind": "association",
+      "label": "adapta"
+    },
+    {
+      "id": "publisher_observer",
+      "from": "publisher",
+      "to": "observer",
+      "kind": "aggregation",
+      "label": "notifica"
+    },
+    {
+      "id": "notif_observer",
+      "from": "notif",
+      "to": "observer",
+      "kind": "realization"
+    },
+    {
+      "id": "report_observer",
+      "from": "report",
+      "to": "observer",
+      "kind": "realization"
+    },
+    {
+      "id": "notif_factory",
+      "from": "notif",
+      "to": "factory",
+      "kind": "association",
+      "label": "usa"
+    },
+    {
+      "id": "factory_notifier",
+      "from": "factory",
+      "to": "notifier",
+      "kind": "dependency",
+      "label": "crea"
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "diagram_type": "class",
+  "meta": {
+    "title": "Adapter: la API de pagos externa detrás de PaymentGateway",
+    "locale": "es",
+    "output": "patron-adapter.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "grid"
+  },
+  "types": [
+    {
+      "id": "facade",
+      "label": "OrderFacade",
+      "kind": "class",
+      "sublabel": "Cliente",
+      "row": 0,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "gateway",
+          "type": "PaymentGateway",
+          "visibility": "private"
+        }
+      ],
+      "methods": [
+        {
+          "name": "placeOrder",
+          "returns": "Order",
+          "visibility": "public",
+          "parameters": "cart: Cart"
+        }
+      ]
+    },
+    {
+      "id": "gw",
+      "label": "PaymentGateway",
+      "kind": "interface",
+      "sublabel": "Target",
+      "row": 0,
+      "col": 1,
+      "methods": [
+        {
+          "name": "charge",
+          "returns": "PaymentResult",
+          "visibility": "public",
+          "parameters": "amount: number",
+          "abstract": true
+        }
+      ]
+    },
+    {
+      "id": "res",
+      "label": "PaymentResult",
+      "kind": "record",
+      "sublabel": "Respuesta propia",
+      "row": 0,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "ok",
+          "type": "boolean",
+          "visibility": "public"
+        },
+        {
+          "name": "transactionId",
+          "type": "string",
+          "visibility": "public"
+        }
+      ]
+    },
+    {
+      "id": "ad",
+      "label": "PaymentAdapter",
+      "kind": "class",
+      "sublabel": "Adapter",
+      "row": 1,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "api",
+          "type": "ExternalPaymentApi",
+          "visibility": "private"
+        }
+      ],
+      "methods": [
+        {
+          "name": "charge",
+          "returns": "PaymentResult",
+          "visibility": "public",
+          "parameters": "amount: number"
+        }
+      ]
+    },
+    {
+      "id": "ext",
+      "label": "ExternalPaymentApi",
+      "kind": "class",
+      "sublabel": "Adaptee (externa)",
+      "row": 1,
+      "col": 2,
+      "methods": [
+        {
+          "name": "makePayment",
+          "returns": "ApiResponse",
+          "visibility": "public",
+          "parameters": "cents: number"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "f_g",
+      "from": "facade",
+      "to": "gw",
+      "kind": "association",
+      "label": "cobra"
+    },
+    {
+      "id": "ad_g",
+      "from": "ad",
+      "to": "gw",
+      "kind": "realization"
+    },
+    {
+      "id": "ad_e",
+      "from": "ad",
+      "to": "ext",
+      "kind": "association",
+      "label": "traduce"
+    },
+    {
+      "id": "g_r",
+      "from": "gw",
+      "to": "res",
+      "kind": "dependency",
+      "label": "devuelve"
+    }
+  ]
+}

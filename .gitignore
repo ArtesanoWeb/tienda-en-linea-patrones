@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.log
+.env
+
+# Recibos de verificación de los diagramas
+docs/diagramas/review-*/
+docs/diagramas/*.browser-check.json
+docs/diagramas/*.delivery.json
+docs/diagramas/*.finalize.json
+docs/diagramas/*.finalize-summary.json

@@ -1,0 +1,254 @@
+/* ==========================================================================
+   Componentes propios de la tienda, sobre el estilo del Blog Web Artisan
+   ========================================================================== */
+
+.tag-red {
+  background: rgb(175 48 41 / 6%);
+  color: var(--red);
+}
+
+.tag-yellow {
+  background: rgb(173 131 1 / 8%);
+  color: var(--yellow);
+}
+
+.status-dot.is-down {
+  background: var(--red);
+  box-shadow: 0 0 0 3px rgb(175 48 41 / 15%);
+}
+
+.workshop-log {
+  font-family: var(--mono) !important;
+  font-size: 0.72rem !important;
+  overflow-wrap: anywhere;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-small {
+  min-height: 2.2rem;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.62rem;
+}
+
+.empty {
+  padding: 1.6rem 0;
+  color: var(--base-600);
+  font-family: var(--serif);
+  font-style: italic;
+}
+
+/* Producto y pedido ------------------------------------------------------ */
+
+.product-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.price {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+.qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--base-200);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.qty button {
+  width: 2.3rem;
+  height: 2.3rem;
+  border: 0;
+  background: transparent;
+  font-family: var(--mono);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.qty button:hover:not(:disabled) {
+  background: var(--base-50);
+  color: var(--accent);
+}
+
+.qty button:disabled {
+  color: var(--base-300);
+  cursor: not-allowed;
+}
+
+.qty span {
+  min-width: 2rem;
+  border-inline: 1px solid var(--base-150);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 2.3rem;
+  text-align: center;
+}
+
+.order-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.orders {
+  padding-bottom: clamp(3.5rem, 7vw, 5rem);
+}
+
+.orders .section-head {
+  margin-top: 1rem;
+}
+
+/* Carrito ---------------------------------------------------------------- */
+
+.cart-lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px dashed var(--line-strong);
+  font-size: 0.9rem;
+}
+
+.cart-lines li span:last-child {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.cart-total {
+  border-bottom: 0 !important;
+  font-family: var(--serif);
+  font-size: 1.05rem !important;
+}
+
+.checkout {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.2rem;
+}
+
+.checkout label {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.checkout input {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--base-200);
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-size: 0.9rem;
+}
+
+.checkout input:focus {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.checkout .form-note {
+  margin-top: 0;
+}
+
+/* Aviso del último resultado --------------------------------------------- */
+
+.notice {
+  border-left: 3px solid var(--accent);
+}
+
+.notice-ok {
+  border-left-color: var(--green);
+}
+
+.notice-error {
+  border-left-color: var(--red);
+}
+
+.notice-error .panel-label {
+  color: var(--red);
+}
+
+/* Patrones (sección oscura) ---------------------------------------------- */
+
+.principles {
+  row-gap: 2.8rem;
+}
+
+.principle-where {
+  display: inline-block;
+  margin-top: 0.9rem;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid rgb(255 252 240 / 18%);
+  border-radius: 2px;
+  color: var(--base-200);
+  font-size: 0.66rem;
+}
+
+/* Reporte y bitácora ----------------------------------------------------- */
+
+.newsletter h2 {
+  font-variant-numeric: tabular-nums;
+}
+
+.log li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--base-700);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  overflow-wrap: anywhere;
+}
+
+.log li:last-child {
+  border-bottom: 0;
+}
+
+.footer-col span {
+  display: block;
+  padding: 0.22rem 0;
+  color: var(--base-700);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 620px) {
+  .product-foot {
+    flex-wrap: wrap;
+  }
+}
+
+/* Las reglas «.panel p» y «.newsletter p» del blog pisan a las etiquetas mono. */
+.panel .form-note {
+  font-size: 0.6rem;
+  line-height: 1.6;
+}
+
+.newsletter .section-kicker,
+.newsletter .panel-label {
+  max-width: none;
+  margin-top: 0;
+  font-size: 0.64rem;
+}
+
+.newsletter .panel-label {
+  margin-bottom: 1rem;
+}
+
+.panel .panel-label {
+  font-size: 0.62rem;
+}

@@ -1,0 +1,312 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Tienda en línea: arquitectura por capas",
+    "locale": "es",
+    "output": "arquitectura-vertical.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "components": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "Cliente",
+      "sublabel": "Navegador",
+      "pos": [
+        100,
+        40
+      ],
+      "size": [
+        130,
+        76
+      ]
+    },
+    {
+      "id": "web",
+      "type": "frontend",
+      "label": "Frontend",
+      "sublabel": "React + Vite",
+      "pos": [
+        285,
+        40
+      ],
+      "size": [
+        150,
+        76
+      ]
+    },
+    {
+      "id": "routes",
+      "type": "backend",
+      "label": "Rutas HTTP",
+      "sublabel": "Express, sin lógica",
+      "pos": [
+        280,
+        270
+      ],
+      "size": [
+        160,
+        76
+      ]
+    },
+    {
+      "id": "facade",
+      "type": "backend",
+      "label": "OrderFacade",
+      "sublabel": "Facade",
+      "pos": [
+        280,
+        490
+      ],
+      "size": [
+        160,
+        76
+      ]
+    },
+    {
+      "id": "events",
+      "type": "messagebus",
+      "label": "Eventos del pedido",
+      "sublabel": "Observer",
+      "pos": [
+        610,
+        490
+      ],
+      "size": [
+        180,
+        76
+      ]
+    },
+    {
+      "id": "order",
+      "type": "backend",
+      "label": "Pedido",
+      "sublabel": "Builder + State",
+      "pos": [
+        290,
+        710
+      ],
+      "size": [
+        140,
+        76
+      ]
+    },
+    {
+      "id": "inventory",
+      "type": "backend",
+      "label": "Inventario",
+      "sublabel": "Productos y stock",
+      "pos": [
+        80,
+        710
+      ],
+      "size": [
+        160,
+        76
+      ]
+    },
+    {
+      "id": "ports",
+      "type": "security",
+      "label": "Contratos",
+      "sublabel": "OrderRepository, PaymentGateway, NotifierFactory",
+      "pos": [
+        470,
+        710
+      ],
+      "size": [
+        460,
+        76
+      ]
+    },
+    {
+      "id": "repos",
+      "type": "database",
+      "label": "Repositorios",
+      "sublabel": "En memoria",
+      "pos": [
+        470,
+        930
+      ],
+      "size": [
+        140,
+        76
+      ]
+    },
+    {
+      "id": "adapter",
+      "type": "backend",
+      "label": "PaymentAdapter",
+      "sublabel": "Adapter",
+      "pos": [
+        625,
+        930
+      ],
+      "size": [
+        150,
+        76
+      ]
+    },
+    {
+      "id": "notifiers",
+      "type": "backend",
+      "label": "Notificadores",
+      "sublabel": "Factory Method",
+      "pos": [
+        790,
+        930
+      ],
+      "size": [
+        140,
+        76
+      ]
+    },
+    {
+      "id": "pay",
+      "type": "external",
+      "label": "API de pagos",
+      "sublabel": "Externa, simulada",
+      "pos": [
+        625,
+        1160
+      ],
+      "size": [
+        150,
+        76
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Backend: Node.js + TypeScript",
+      "pad": 50,
+      "wraps": [
+        "routes",
+        "facade",
+        "events",
+        "order",
+        "inventory",
+        "ports",
+        "repos",
+        "adapter",
+        "notifiers"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Aplicación",
+      "wraps": [
+        "facade",
+        "events"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Dominio",
+      "wraps": [
+        "order",
+        "inventory",
+        "ports"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Infraestructura",
+      "wraps": [
+        "repos",
+        "adapter",
+        "notifiers"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": "user",
+      "to": "web",
+      "label": "usa"
+    },
+    {
+      "id": "c2",
+      "from": "web",
+      "to": "routes",
+      "label": "HTTP/JSON",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c3",
+      "from": "routes",
+      "to": "facade",
+      "label": "llama",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c4",
+      "from": "facade",
+      "to": "events",
+      "label": "publica"
+    },
+    {
+      "id": "c5",
+      "from": "facade",
+      "to": "order",
+      "label": "crea"
+    },
+    {
+      "id": "c6",
+      "from": "facade",
+      "to": "inventory",
+      "label": "reserva"
+    },
+    {
+      "id": "c7",
+      "from": "facade",
+      "to": "ports",
+      "label": "guarda y cobra"
+    },
+    {
+      "id": "c8",
+      "from": "events",
+      "to": "ports",
+      "label": "notifica"
+    },
+    {
+      "id": "c9",
+      "from": "repos",
+      "to": "ports",
+      "label": "implementa",
+      "variant": "dashed"
+    },
+    {
+      "id": "c10",
+      "from": "adapter",
+      "to": "ports",
+      "label": "implementa",
+      "variant": "dashed"
+    },
+    {
+      "id": "c11",
+      "from": "notifiers",
+      "to": "ports",
+      "label": "implementa",
+      "variant": "dashed"
+    },
+    {
+      "id": "c12",
+      "from": "adapter",
+      "to": "pay",
+      "label": "adapta"
+    },
+    {
+      "id": "c13",
+      "from": "routes",
+      "to": "inventory",
+      "label": "catálogo"
+    }
+  ]
+}

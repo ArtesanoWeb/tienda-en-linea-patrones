@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "diagram_type": "class",
+  "meta": {
+    "title": "Observer: reacciones a los eventos del pedido",
+    "locale": "es",
+    "output": "patron-observer.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "grid"
+  },
+  "types": [
+    {
+      "id": "facade",
+      "label": "OrderFacade",
+      "kind": "class",
+      "sublabel": "Emisor del evento",
+      "row": 0,
+      "col": 0,
+      "methods": [
+        {
+          "name": "placeOrder",
+          "returns": "Order",
+          "visibility": "public",
+          "parameters": "cart: Cart"
+        }
+      ]
+    },
+    {
+      "id": "pub",
+      "label": "OrderEventPublisher",
+      "kind": "class",
+      "sublabel": "Sujeto",
+      "row": 0,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "observers",
+          "type": "OrderObserver[]",
+          "visibility": "private"
+        }
+      ],
+      "methods": [
+        {
+          "name": "subscribe",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "o: OrderObserver"
+        },
+        {
+          "name": "unsubscribe",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "o: OrderObserver"
+        },
+        {
+          "name": "publish",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "e: OrderEvent"
+        }
+      ]
+    },
+    {
+      "id": "ev",
+      "label": "OrderEvent",
+      "kind": "record",
+      "sublabel": "Mensaje",
+      "row": 0,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "type",
+          "type": "OrderEventType",
+          "visibility": "public"
+        },
+        {
+          "name": "order",
+          "type": "Order",
+          "visibility": "public"
+        },
+        {
+          "name": "wasPaid",
+          "type": "boolean?",
+          "visibility": "public"
+        }
+      ]
+    },
+    {
+      "id": "obs",
+      "label": "OrderObserver",
+      "kind": "interface",
+      "sublabel": "Observador",
+      "row": 1,
+      "col": 1,
+      "methods": [
+        {
+          "name": "update",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "e: OrderEvent",
+          "abstract": true
+        }
+      ]
+    },
+    {
+      "id": "notif",
+      "label": "NotificationObserver",
+      "kind": "class",
+      "sublabel": "Observador concreto",
+      "row": 2,
+      "col": 0,
+      "methods": [
+        {
+          "name": "update",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "e: OrderEvent"
+        }
+      ]
+    },
+    {
+      "id": "rep",
+      "label": "SalesReport",
+      "kind": "class",
+      "sublabel": "Observador concreto",
+      "row": 2,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "orders",
+          "type": "number",
+          "visibility": "private"
+        },
+        {
+          "name": "total",
+          "type": "number",
+          "visibility": "private"
+        },
+        {
+          "name": "products",
+          "type": "Map",
+          "visibility": "private"
+        }
+      ],
+      "methods": [
+        {
+          "name": "update",
+          "returns": "void",
+          "visibility": "public",
+          "parameters": "e: OrderEvent"
+        },
+        {
+          "name": "summary",
+          "returns": "SalesSummary",
+          "visibility": "public"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "f_p",
+      "from": "facade",
+      "to": "pub",
+      "kind": "association",
+      "label": "publica"
+    },
+    {
+      "id": "p_o",
+      "from": "pub",
+      "to": "obs",
+      "kind": "aggregation",
+      "label": "0..* notifica"
+    },
+    {
+      "id": "p_e",
+      "from": "pub",
+      "to": "ev",
+      "kind": "dependency",
+      "label": "emite"
+    },
+    {
+      "id": "n_o",
+      "from": "notif",
+      "to": "obs",
+      "kind": "realization"
+    },
+    {
+      "id": "r_o",
+      "from": "rep",
+      "to": "obs",
+      "kind": "realization"
+    }
+  ]
+}
