@@ -10,6 +10,7 @@ version: 1.1 · Final
 estudiante: Henrique Alvarez Corrales
 docente: MSc. Kenji Kawaida Villegas
 fecha: 25 de diciembre de 2026
+repositorio: https://github.com/ArtesanoWeb/tienda-en-linea-patrones
 control_versiones: no
 actividad: Proyecto final
 anio: 2026
